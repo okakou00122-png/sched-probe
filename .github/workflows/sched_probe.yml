@@ -1,0 +1,13 @@
+# 定時が動くかの試験（2026-12-15）。15分ごとに echo するだけ。秘密情報は使わない。確かめたら消す。
+name: 定時の試験
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "schedule probe ${{ github.event_name }} $(date -u +%H:%M)"
